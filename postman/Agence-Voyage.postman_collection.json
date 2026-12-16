@@ -1,0 +1,298 @@
+{
+  "info": {
+    "_postman_id": "5b43dd4d-aab8-4efb-9617-6e77da226df4",
+    "name": "API Agence de Voyage",
+    "description": "Tests CRUD, associations et erreurs pour l'API Spring Boot de l'agence de voyage. Exécuter dans l'ordre avec l'API démarrée et les données de démonstration chargées.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "agenceCreeeId", "value": "" },
+    { "key": "clientCreeId", "value": "" },
+    { "key": "destinationCreeeId", "value": "" },
+    { "key": "voyageCreeId", "value": "" },
+    { "key": "reservationCreeeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Agences",
+      "item": [
+        {
+          "name": "Lister les agences - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agences" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 et liste JSON', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Consulter agence 1 - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agences/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Créer une agence - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Horizons du Sud\",\n  \"adresse\": \"5 rue de Marseille, Sfax\",\n  \"email\": \"horizons.sud@example.tn\",\n  \"telephone\": \"+216 74 111 222\"\n}" },
+            "url": "{{baseUrl}}/api/agences"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 et Location', function () { pm.response.to.have.status(201); pm.expect(pm.response.headers.get('Location')).to.be.ok; });", "pm.collectionVariables.set('agenceCreeeId', pm.response.json().id);"] } }]
+        },
+        {
+          "name": "Modifier agence créée - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Horizons du Sud - Centre\",\n  \"adresse\": \"5 rue de Marseille, Sfax\",\n  \"email\": \"horizons.sud@example.tn\",\n  \"telephone\": \"+216 74 111 222\"\n}" },
+            "url": "{{baseUrl}}/api/agences/{{agenceCreeeId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Supprimer agence créée - 204",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/agences/{{agenceCreeeId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Agence absente - 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/agences/99999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Créer agence invalide - 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"\",\n  \"adresse\": \"Tunis\",\n  \"email\": \"adresse-invalide\"\n}" },
+            "url": "{{baseUrl}}/api/agences"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Clients",
+      "item": [
+        {
+          "name": "Lister les clients - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/clients" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 et liste JSON', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Consulter client 1 - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/clients/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Créer un client - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Yassine\",\n  \"email\": \"yassine.trabelsi@example.tn\",\n  \"telephone\": \"+216 22 333 444\",\n  \"dateInscription\": \"2026-03-01\"\n}" },
+            "url": "{{baseUrl}}/api/clients"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 et Location', function () { pm.response.to.have.status(201); pm.expect(pm.response.headers.get('Location')).to.be.ok; });", "pm.collectionVariables.set('clientCreeId', pm.response.json().id);"] } }]
+        },
+        {
+          "name": "Modifier client créé - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Trabelsi\",\n  \"prenom\": \"Yassine\",\n  \"email\": \"yassine.trabelsi@example.tn\",\n  \"telephone\": \"+216 22 333 555\",\n  \"dateInscription\": \"2026-03-01\"\n}" },
+            "url": "{{baseUrl}}/api/clients/{{clientCreeId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Supprimer client créé - 204",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/clients/{{clientCreeId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Client absent - 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/clients/99999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Créer client invalide - 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"\",\n  \"prenom\": \"Leila\",\n  \"email\": \"email-invalide\"\n}" },
+            "url": "{{baseUrl}}/api/clients"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Destinations",
+      "item": [
+        {
+          "name": "Lister les destinations - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/destinations" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 et liste JSON', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Consulter destination 1 - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/destinations/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Créer une destination - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Tozeur\",\n  \"pays\": \"Tunisie\",\n  \"description\": \"Séjour au cœur des oasis du sud tunisien.\",\n  \"prixBase\": 390.00\n}" },
+            "url": "{{baseUrl}}/api/destinations"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 et Location', function () { pm.response.to.have.status(201); pm.expect(pm.response.headers.get('Location')).to.be.ok; });", "pm.collectionVariables.set('destinationCreeeId', pm.response.json().id);"] } }]
+        },
+        {
+          "name": "Modifier destination créée - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"Tozeur et ses oasis\",\n  \"pays\": \"Tunisie\",\n  \"description\": \"Séjour au cœur des oasis du sud tunisien.\",\n  \"prixBase\": 420.00\n}" },
+            "url": "{{baseUrl}}/api/destinations/{{destinationCreeeId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Supprimer destination créée - 204",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/destinations/{{destinationCreeeId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Destination absente - 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/destinations/99999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Créer destination invalide - 400",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"nom\": \"\",\n  \"pays\": \"Tunisie\",\n  \"prixBase\": -1\n}" },
+            "url": "{{baseUrl}}/api/destinations"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('400', function () { pm.response.to.have.status(400); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Voyages",
+      "item": [
+        {
+          "name": "Lister les voyages - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/voyages" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 et liste JSON', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Rechercher les voyages de Djerba - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/voyages/destination/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Créer un voyage - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reference\": \"VOY-POSTMAN-001\",\n  \"titre\": \"Découverte de Djerba\",\n  \"dateDepart\": \"2030-06-10\",\n  \"dateRetour\": \"2030-06-17\",\n  \"prix\": 550.00,\n  \"capacite\": 20,\n  \"agenceId\": 1,\n  \"destinationId\": 1\n}" },
+            "url": "{{baseUrl}}/api/voyages"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 et Location', function () { pm.response.to.have.status(201); pm.expect(pm.response.headers.get('Location')).to.be.ok; });", "pm.collectionVariables.set('voyageCreeId', pm.response.json().id);"] } }]
+        },
+        {
+          "name": "Modifier voyage créé - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reference\": \"VOY-POSTMAN-001\",\n  \"titre\": \"Découverte approfondie de Djerba\",\n  \"dateDepart\": \"2030-06-10\",\n  \"dateRetour\": \"2030-06-18\",\n  \"prix\": 580.00,\n  \"capacite\": 20,\n  \"agenceId\": 1,\n  \"destinationId\": 1\n}" },
+            "url": "{{baseUrl}}/api/voyages/{{voyageCreeId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Supprimer voyage créé - 204",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/voyages/{{voyageCreeId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Voyage absent - 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/voyages/99999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Créer voyage avec dates incohérentes - 409",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"reference\": \"VOY-POSTMAN-ERR\",\n  \"titre\": \"Dates incohérentes\",\n  \"dateDepart\": \"2030-06-17\",\n  \"dateRetour\": \"2030-06-10\",\n  \"prix\": 500,\n  \"capacite\": 10,\n  \"agenceId\": 1,\n  \"destinationId\": 1\n}" },
+            "url": "{{baseUrl}}/api/voyages"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409', function () { pm.response.to.have.status(409); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Réservations",
+      "item": [
+        {
+          "name": "Lister les réservations - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200 et liste JSON', function () { pm.response.to.have.status(200); pm.expect(pm.response.json()).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Rechercher les réservations du client 1 - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/client/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Créer une réservation - 201",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"numero\": \"RES-POSTMAN-001\",\n  \"nombreVoyageurs\": 3,\n  \"statut\": \"CONFIRMEE\",\n  \"clientId\": 1,\n  \"voyageId\": 1\n}" },
+            "url": "{{baseUrl}}/api/reservations"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('201 et Location', function () { pm.response.to.have.status(201); pm.expect(pm.response.headers.get('Location')).to.be.ok; });", "pm.collectionVariables.set('reservationCreeeId', pm.response.json().id);"] } }]
+        },
+        {
+          "name": "Modifier réservation créée - 200",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"numero\": \"RES-POSTMAN-001\",\n  \"nombreVoyageurs\": 2,\n  \"statut\": \"CONFIRMEE\",\n  \"clientId\": 1,\n  \"voyageId\": 1\n}" },
+            "url": "{{baseUrl}}/api/reservations/{{reservationCreeeId}}"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Réservations du voyage 1 - 200",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/voyage/1" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('200', function () { pm.response.to.have.status(200); });"] } }]
+        },
+        {
+          "name": "Supprimer réservation créée - 204",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/reservations/{{reservationCreeeId}}" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('204', function () { pm.response.to.have.status(204); });"] } }]
+        },
+        {
+          "name": "Réservation absente - 404",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/reservations/99999" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('404', function () { pm.response.to.have.status(404); });"] } }]
+        },
+        {
+          "name": "Réservation dépassant la capacité - 409",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"numero\": \"RES-POSTMAN-ERR\",\n  \"nombreVoyageurs\": 40,\n  \"statut\": \"CONFIRMEE\",\n  \"clientId\": 1,\n  \"voyageId\": 1\n}" },
+            "url": "{{baseUrl}}/api/reservations"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('409', function () { pm.response.to.have.status(409); });"] } }]
+        }
+      ]
+    }
+  ]
+}
