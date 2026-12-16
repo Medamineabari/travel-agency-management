@@ -51,7 +51,7 @@ React UI ──HTTP/JSON──> Controllers ──> Services ──> Repositorie
 ├── src/test/             # API tests
 ├── frontend/             # React source and tests
 ├── postman/              # API collection
-├── docs/                 # screenshots
+├── docs/                 # screenshots and report
 └── pom.xml
 ```
 
@@ -172,6 +172,8 @@ Import `postman/Agence-Voyage.postman_collection.json`, start the backend, then 
 ![Agencies](docs/screenshots/agences.png)
 
 *Sample data is fictitious.*
+
+Full report (in French): [docs/compte_rendu.pdf](docs/compte_rendu.pdf)
 
 ## Known Limitations
 
