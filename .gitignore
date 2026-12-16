@@ -1,0 +1,24 @@
+# Java / Maven
+target/
+*.class
+*.log
+
+# Node
+node_modules/
+coverage/
+
+# IDE and OS
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+
+# Local configuration and data
+.env
+.env.*
+*.mv.db
+*.trace.db
